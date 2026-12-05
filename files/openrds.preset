@@ -1,0 +1,8 @@
+# OpenRDS base image: no Incus daemon or ZFS service in a database or compute container. This image's first boot is a
+# systemd first boot (its machine ID is cleared), which applies presets; these win over the packages' "enable".
+# openrds-setup enables Incus when the container is to be an OpenRDS host.
+disable incus*.service
+disable incus*.socket
+disable zfs*.service
+disable zfs*.target
+disable zfs*.timer

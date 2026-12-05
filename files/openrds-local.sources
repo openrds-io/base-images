@@ -1,0 +1,6 @@
+# OpenRDS base image: PostgreSQL 17, 18 and 19 with their dependencies, cached for offline installs.
+# The PGDG source stays configured too, so a newer minor wins when the network is up.
+Types: deb
+URIs: file:/var/cache/openrds/apt
+Suites: ./
+Trusted: yes

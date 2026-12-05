@@ -1,0 +1,12 @@
+#!/bin/sh
+# OpenRDS base image: drop the install-time caches (wheels, the PostgreSQL apt cache) once installs are done.
+# On ZFS this saves nothing: a container is a copy-on-write clone of the image, so the caches cost no space there.
+set -eu
+if [ "$(findmnt -no FSTYPE / 2>/dev/null || true)" = zfs ]; then
+  exit 0
+fi
+rm -rf /var/cache/openrds
+rm -f /etc/apt/sources.list.d/openrds-local.sources
+if [ -f /etc/pip.conf ]; then
+  sed -i '/^find-links *= *\/var\/cache\/openrds\/wheels/d' /etc/pip.conf
+fi
