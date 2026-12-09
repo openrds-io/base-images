@@ -131,6 +131,7 @@ if [ "$VERIFY" = 1 ]; then
   wait_ready "$TESTER"
   incus file push verify.sh "$TESTER/root/verify.sh" >/dev/null
   incus file push ../api/openrds/providers/incus/agent.sh "$TESTER/root/agent.sh" >/dev/null
+  incus file push ../api/openrds/providers/incus/agent-mariadb.sh "$TESTER/root/agent-mariadb.sh" >/dev/null
   incus exec "$TESTER" --env ARCH="$ARCH" --env VERSION="$VERSION" --env BUILDER_MACHINE_ID="$BUILDER_MACHINE_ID" \
     -- bash /root/verify.sh || fails=$((fails + 1))
 fi

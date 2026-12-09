@@ -106,7 +106,10 @@ stage_clients() {
 stage_pgcache() {
   log pgcache
   apt-get clean
-  apt-get install -y -q --download-only postgresql-17 postgresql-18 postgresql-19 postgresql-common ssl-cert logrotate
+  # PostgreSQL 17-19 and Debian 13's own MariaDB 11.8 server, which openrds-api's agents install offline in a database's
+  # system container
+  apt-get install -y -q --download-only postgresql-17 postgresql-18 postgresql-19 postgresql-common ssl-cert logrotate \
+    mariadb-server
   rm -rf /var/cache/openrds/apt; install -d /var/cache/openrds/apt
   mv /var/cache/apt/archives/*.deb /var/cache/openrds/apt/
   apt_install apt-utils

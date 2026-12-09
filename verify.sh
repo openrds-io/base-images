@@ -75,6 +75,15 @@ check "offline pip: openrds-api openrds-cli gunicorn psycopg[binary]" sh -c \
 apt-get update -q >/dev/null 2>&1 || true
 check "offline apt: postgresql-17 resolves" apt-get -s -q install -y postgresql-17
 check "offline apt: postgresql-19 resolves" apt-get -s -q install -y postgresql-19
+check "offline apt: mariadb-server resolves" apt-get -s -q install -y mariadb-server
+# MariaDB installs for real through openrds-api's MariaDB agent (build.sh pushes it to /root/agent-mariadb.sh), before
+# PostgreSQL's install trims the cache; its own trim is held back here.
+if [ -f /root/agent-mariadb.sh ]; then
+  check "offline agent-mariadb.sh install: mariadb-server" env IMAGE_TRIM=true timeout 120 bash /root/agent-mariadb.sh install
+  check "mariadb-server runs" mariadbd --version
+else
+  fail "offline agent-mariadb.sh install: mariadb-server" "no /root/agent-mariadb.sh (build.sh pushes ../api's)"
+fi
 if [ -f /root/agent.sh ]; then
   start=$(date +%s)
   check "offline agent.sh install: postgresql-18" env PG_MAJOR=18 PG_USE_PGDG=1 timeout 120 bash /root/agent.sh install
